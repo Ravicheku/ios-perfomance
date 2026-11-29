@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIU DC Report">
+<title>TIU DC | Delivery Performance Report & Charts</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{font-family:Arial,sans-serif;color:#101828;background:#f2f5f9;font-size:15px}
+*{box-sizing:border-box}
+body{margin:0;padding:20px}
+.section-card{background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+.section-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+.section-topbar h2{margin:0;font-size:20px;color:#17365d;display:flex;align-items:center;gap:8px}
+.mainhead{background:#17365d;color:white;padding:18px 22px;border-radius:12px;border:2px solid #102947;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.mainhead h1{font-size:26px;margin:0 0 5px;letter-spacing:.3px}
+.mainhead p{margin:0;color:#ffffff;font-size:14px;font-weight:600}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;font-size:14px;padding:10px 13px;border:1px solid #c4cfdd;border-radius:8px;background:#fff}
+button{background:#17365d;color:white;border:1px solid #102947;cursor:pointer;font-weight:700;transition:0.15s}
+button:hover{opacity:0.92}
+.secondary{background:#e8eef6;color:#17365d;border:1px solid #c4cfdd}
+.whatsapp-btn{background:#128c7e;border-color:#0e6f64;color:#fff}
+.save-btn{background:#2563eb;border-color:#1d4ed8;color:#fff}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:15px 0}
+.metric{background:#fff;border:2px solid #aebdce;border-radius:12px;padding:14px;min-height:86px}
+.metric .label{font-size:12px;color:#344054;font-weight:800;letter-spacing:.2px}
+.metric .number{font-size:29px;font-weight:800;margin-top:6px;color:#17365d;font-variant-numeric:tabular-nums}
+.entrygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.entrygrid label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#344054;font-weight:700}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.toolbar input{flex:1;min-width:190px}
+.tablewrap{overflow-x:auto;background:#fff;border:2px solid #aebdce;border-radius:12px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{padding:12px 11px;border:1px solid #aebdce;text-align:left;font-size:15px;line-height:1.4}
+th{background:#dce6f1;color:#102947;font-weight:900;text-align:center;white-space:nowrap;font-size:13px}
+td.num{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 4 Performance Tiers */
+tr.perf-red td{background:#f8d7da;color:#721c24}
+tr.perf-yellow td{background:#fff0c2;color:#725300}
+tr.perf-green td{background:#d9ead3;color:#245b2a}
+tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
+
+.fe-cell{display:flex;align-items:center;gap:8px;font-weight:800}
+.fe-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;letter-spacing:.2px;box-shadow:0 1px 2px #00000018}
+.badge-red{background:#b91c1c;color:#fff}
+.badge-yellow{background:#b45309;color:#fff}
+.badge-green{background:#15803d;color:#fff}
+.badge-elite{background:#1d4ed8;color:#fff}
+
+.status{display:inline-block;padding:5px 10px;border:1px solid currentColor;border-radius:18px;font-size:13px;font-weight:900;background:#ffffffcc}
+.hint{font-size:14px;color:#344054;line-height:1.6;margin-top:10px;font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px;font-weight:800}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+#uploadStatus{font-size:13px;font-weight:700;margin-top:10px;color:#176b39}
+
+/* Visual Capture Boxes */
+.capture-box{background:#ffffff;padding:18px;border-radius:12px;border:1.5px solid #cbd5e1}
+.chart-title-banner{background:linear-gradient(135deg,#17365d,#244f85);color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.chart-title-banner h3{margin:0;font-size:20px;letter-spacing:.3px}
+.chart-title-banner span{font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:20px}
+
+/* Pie Chart Layout */
+.pie-layout{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:20px;align-items:center}
+@media(max-width:760px){.pie-layout{grid-template-columns:1fr}}
+.pie-legend-list{display:flex;flex-direction:column;gap:8px}
+.pie-legend-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px}
+.pie-swatch{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:8px;flex-shrink:0}
+
+/* Stepped Bar Chart Layout */
+.bar-wrap{overflow-x:auto;padding-bottom:6px}
+
+/* WhatsApp Telugu Note Box */
+.wa-box{background:#ecfdf5;border:2px solid #10b981;border-radius:12px;padding:16px;margin-bottom:20px}
+.wa-box h2{color:#065f46;margin:0 0 8px;font-size:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wa-textarea{width:100%;min-height:185px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111827;background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;padding:12px;resize:vertical}
+
+/* Full Screen Preview Modal for Single Element Screenshot/Share */
+#singleViewModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.92);z-index:9999;padding:16px;overflow-y:auto;flex-direction:column;align-items:center}
+#singleViewModal.open{display:flex}
+#singleViewBar{width:100%;max-width:1050px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;background:#1e293b;padding:10px 14px;border-radius:10px;color:#fff;flex-wrap:wrap}
+#singleViewContent{width:100%;max-width:1050px;background:#fff;border-radius:12px;padding:10px}
+
+@media(max-width:600px){body{padding:10px}.mainhead h1{font-size:20px}th,td{font-size:13px;padding:9px 7px}.metric .number{font-size:23px}input,select,textarea{font-size:16px}}
+.tablewrap,.bar-wrap{-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+
+<!-- Single View Modal for clean screenshot or share -->
+<div id="singleViewModal">
+  <div id="singleViewBar">
+    <strong id="singleViewTitle">PREVIEW</strong>
+    <div class="buttons">
+      <button class="save-btn" id="modalSaveBtn">💾 SAVE IMAGE</button>
+      <button class="whatsapp-btn" id="modalShareBtn">📲 SHARE IMAGE</button>
+      <button style="background:#dc2626;border-color:#991b1b" onclick="closeSingleView()">✖ CLOSE</button>
+    </div>
+  </div>
+  <div id="singleViewContent"></div>
+</div>
+
+<!-- 0. IMPORT EXCEL / VALMO JSON (FIRST) -->
+<section class="section-card">
+  <h2 style="margin:0 0 12px;color:#17365d">📂 IMPORT EXCEL / VALMO JSON</h2>
+  <div class="buttons">
+    <button id="btnSelectFolder" onclick="chooseValmoFolder()">SELECT VALMO FOLDER (E:\valmo)</button>
+    <button id="btnRefreshFolder" class="secondary" onclick="loadLatestValmoJSON()">REFRESH LATEST JSON</button>
+    <label for="dataFile" style="display:inline-flex;align-items:center;gap:6px;background:#17365d;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px">📁 CHOOSE FILE (.XLSX / .CSV / .JSON)</label>
+    <input id="dataFile" type="file" accept=".xlsx,.xls,.csv,.json,application/json,text/csv,text/plain" onchange="importAnyFile(this.files[0])" style="display:none">
+  </div>
+  <div class="hint" id="importHint">మీరు Excel (.xlsx/.csv) ఫైల్ లేదా Valmo JSON ఫైల్‌ను నేరుగా ఎంచుకోవచ్చు, లేదా E:\valmo ఫోల్డర్ సెలెక్ట్ చేసి REFRESH LATEST JSON క్లిక్ చేయవచ్చు.</div>
+  <div id="uploadStatus"></div>
+</section>
+
+<!-- 1. REPORT TABLE SECTION -->
+<div class="section-card">
+  <div class="section-topbar">
+    <h2>📋 1. DELIVERY PERFORMANCE REPORT</h2>
+    <div class="buttons">
+      <button class="secondary" onclick="openSingleView('reportCapture','TIU DC – Performance Report')">📱 FULL SCREEN (SCREENSHOT)</button>
+      <button class="save-btn" onclick="saveSectionImage('reportCapture','TIU_DC_Report')">💾 SAVE IMAGE</button>
+      <button class="whatsapp-btn" onclick="shareSectionImage('reportCapture','TIU_DC_Report','TIU DC Delivery Performance Report')">📲 SHARE IMAGE</button>
+    </div>
+  </div>
+
+  <header class="mainhead" style="margin-bottom:14px">
+    <div>
+      <h1>TIU DC – DELIVERY PERFORMANCE REPORT</h1>
+      <p id="reportSubtitle">FE-Wise Performance | Hub Total | Daily Target: 89%</p>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="metric"><div class="label">TOTAL HUB ASSIGNED</div><div class="number" id="hubAssigned">0</div></div>
+    <div class="metric"><div class="label">TOTAL HUB DELIVERED</div><div class="number" id="hubDelivered">0</div></div>
+    <div class="metric"><div class="label">HUB DELIVERY PERFORMANCE</div><div class="number" id="hubPct">0.00%</div></div>
+    <div class="metric"><div class="label">TOTAL REQUIRED @ 89%</div><div class="number" id="hubRequired">0</div></div>
+    <div class="metric"><div class="label">MORE DELIVERIES NEEDED</div><div class="number" id="hubMore">0</div></div>
+  </section>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#dc2626"></i>Below 75% – Keep Pushing</span>
+    <span><i class="dot" style="background:#d97706"></i>75% – 85% – Reach Our Targets</span>
+    <span><i class="dot" style="background:#16a34a"></i>85% – 95% – Great Performance</span>
+    <span><i class="dot" style="background:#2563eb"></i>95%+ – Elite Performers</span>
+  </div>
+
+  <div id="reportCapture" class="capture-box" style="padding:0;border:none">
+    <div class="tablewrap" style="margin-top:0">
+      <table>
+        <thead>
+          <tr>
+            <th>FE NAME</th>
+            <th>WAYBILLS ASSIGNED</th>
+            <th>WAYBILLS DELIVERED</th>
+            <th>DELIVERY %</th>
+            <th>REQUIRED @ 89%</th>
+            <th>PERFORMANCE</th>
+          </tr>
+        </thead>
+        <tbody id="tableRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 2. CIRCLE / PIE CHART SECTION -->
+<div class="section-card">
+  <div class="section-topbar">
+    <h2>🥧 2. TOTAL SHIPMENTS SHARE (CIRCLE CHART)</h2>
+    <div class="buttons">
+      <button class="secondary" onclick="openSingleView('circleCapture','TIU DC – Shipments Share Circle')">📱 FULL SCREEN (SCREENSHOT)</button>
+      <button class="save-btn" onclick="saveSectionImage('circleCapture','TIU_DC_Shipments_Circle')">💾 SAVE IMAGE</button>
+      <button class="whatsapp-btn" onclick="shareSectionImage('circleCapture','TIU_DC_Shipments_Circle','TIU DC Total Shipments Share')">📲 SHARE IMAGE</button>
+    </div>
+  </div>
+
+  <div id="circleCapture" class="capture-box" style="background:#f8fafc">
+    <div class="chart-title-banner">
+      <h3>TIU DC – TOTAL SHIPMENTS LOAD DISTRIBUTION</h3>
+      <span id="circleTotalBadge">Total: 0 Shipments</span>
+    </div>
+    <p style="margin:0 0 14px;font-size:13px;color:#475569;font-weight:700">
+      ఎవరు ఎక్కువ పార్సెల్స్ (Waybills Assigned) వేసుకున్నారో వారికి సర్కిల్‌లో పెద్ద భాగం (Slice) కనిపిస్తుంది:
+    </p>
+    <div class="pie-layout">
+      <div id="pieSvgContainer" style="display:flex;justify-content:center;align-items:center"></div>
+      <div id="pieLegendContainer" class="pie-legend-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. STEPPED BAR CHART SECTION -->
+<div class="section-card">
+  <div class="section-topbar">
+    <h2>📊 3. TARGET 89% LINE & PERFORMANCE BARS</h2>
+    <div class="buttons">
+      <button class="secondary" onclick="openSingleView('barCapture','TIU DC – 89% Target Bar Chart')">📱 FULL SCREEN (SCREENSHOT)</button>
+      <button class="save-btn" onclick="saveSectionImage('barCapture','TIU_DC_Target89_Bars')">💾 SAVE IMAGE</button>
+      <button class="whatsapp-btn" onclick="shareSectionImage('barCapture','TIU_DC_Target89_Bars','TIU DC 89% Target Performance Chart')">📲 SHARE IMAGE</button>
+    </div>
+  </div>
+
+  <div id="barCapture" class="capture-box">
+    <div class="chart-title-banner">
+      <h3>TIU DC – 89% TARGET BENCHMARK & FE PERFORMANCE</h3>
+      <span>Target Line: 89%</span>
+    </div>
+    <div class="legend" style="margin-bottom:10px">
+      <span><i class="dot" style="background:#e53935"></i>Below 75% (Keep Pushing)</span>
+      <span><i class="dot" style="background:#fb8c00"></i>75% – 85% (Reach Target)</span>
+      <span><i class="dot" style="background:#2e7d32"></i>85% – 95% (Great)</span>
+      <span><i class="dot" style="background:#1e4e8c"></i>95%+ (Elite)</span>
+      <span><i class="dot" style="background:#0f172a"></i>--- 89% Target Line</span>
+    </div>
+    <div class="bar-wrap" id="barSvgContainer"></div>
+  </div>
+</div>
+
+<!-- 4. MOTIVATE TELUGU TEXT NOTE -->
+<section class="wa-box">
+  <h2>
+    <span>💬 4. MOTIVATE TELUGU MESSAGE (తెలుగు నోట్)</span>
+    <div class="buttons">
+      <button class="secondary" onclick="generateTeluguNote()">🔄 REGENERATE</button>
+      <button class="save-btn" onclick="copyTeluguNote()">📋 COPY TEXT</button>
+      <button class="whatsapp-btn" onclick="shareToWhatsApp()">📲 SHARE TO WHATSAPP</button>
+    </div>
+  </h2>
+  <textarea id="teluguNote" class="wa-textarea"></textarea>
+</section>
+
+<!-- DATA IMPORT & MANUAL CONTROLS -->
+
+
+<section class="section-card">
+  <h2 style="margin:0 0 12px;color:#17365d">✍️ ADD / UPDATE FE MANUALLY</h2>
+  <div class="entrygrid">
+    <label>FE Name<input id="feName" placeholder="Enter FE name"></label>
+    <label>Waybills Assigned<input id="feAssigned" type="number" min="0" step="1"></label>
+    <label>Waybills Delivered<input id="feDelivered" type="number" min="0" step="1"></label>
+  </div>
+  <div class="buttons" style="margin-top:12px">
+    <button onclick="saveFE()">SAVE / UPDATE FE</button>
+    <button class="secondary" onclick="clearForm()">CLEAR</button>
+  </div>
+</section>
+
+<div class="toolbar">
+  <input id="search" placeholder="Search FE name..." oninput="render()">
+  <select id="filter" onchange="render()">
+    <option value="all">All FE</option>
+    <option value="red">Below 75% (Keep Pushing)</option>
+    <option value="yellow">75% – 85% (Reach Our Targets)</option>
+    <option value="green">85% – 95% (Great Performance)</option>
+    <option value="elite">95%+ (Elite Performers)</option>
+    <option value="target">Below 89% target</option>
+  </select>
+  <select id="sort" onchange="render()">
+    <option value="high">Highest % first</option>
+    <option value="low">Lowest % first</option>
+    <option value="name">FE Name A–Z</option>
+  </select>
+  <button onclick="window.print()">PRINT / SAVE PDF</button>
+  <button class="secondary" onclick="exportCSV()">EXPORT CSV</button>
+</div>
+
+<script>
+const original = [
+  {"name": "Burugupalli Hari Manikanta", "assigned": 73, "delivered": 2},
+  {"name": "subramanyam rupa", "assigned": 72, "delivered": 7},
+  {"name": "rajesh rajesh", "assigned": 73, "delivered": 28}
+];
+
+let data = loadData();
+
+function loadData() {
+  try {
+    return JSON.parse(localStorage.getItem('tiu_dc_fe_performance_v6')) || JSON.parse(JSON.stringify(original));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(original));
+  }
+}
+
+function persist() {
+  localStorage.setItem('tiu_dc_fe_performance_v6', JSON.stringify(data));
+}
+
+function rate(x) {
+  return x.assigned ? (x.delivered / x.assigned) * 100 : 0;
+}
+
+function needed(x) {
+  return x.assigned ? Math.ceil(x.assigned * 0.89) : 0;
+}
+
+function cls(p) {
+  if (p < 75) return 'red';
+  if (p < 85) return 'yellow';
+  if (p < 95) return 'green';
+  return 'elite';
+}
+
+function badgeHTML(p) {
+  if (p < 75) return '<span class="fe-badge badge-red">🔥 PUSH</span>';
+  if (p < 85) return '<span class="fe-badge badge-yellow">🎯 TARGET</span>';
+  if (p < 95) return '<span class="fe-badge badge-green">⭐ GREAT</span>';
+  return '<span class="fe-badge badge-elite">👑 ELITE</span>';
+}
+
+function comment(p) {
+  if (p < 75) return 'KEEP PUSHING';
+  if (p < 85) return 'REACH OUR TARGETS';
+  if (p < 95) return 'GREAT PERFORMANCE';
+  return 'ELITE PERFORMERS';
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function updateSubtitleDate() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('reportSubtitle').textContent = `FE-Wise Performance | Date: ${dateStr} (${timeStr}) | Daily Target: 89%`;
+}
+
+function renderPieChart() {
+  const totalAssigned = data.reduce((s, x) => s + x.assigned, 0);
+  document.getElementById('circleTotalBadge').textContent = `Total: ${totalAssigned} Shipments`;
+
+  const palette = [
+    '#0077b6', '#e63946', '#2a9d8f', '#f4a261', '#4361ee',
+    '#e9c46a', '#52b788', '#d62828', '#3a86ff', '#fb8500',
+    '#6a4c93', '#1982c4'
+  ];
+
+  const sorted = [...data]
+    .filter(x => x.assigned > 0)
+    .sort((a, b) => b.assigned - a.assigned);
+
+  if (!sorted.length || totalAssigned === 0) {
+    document.getElementById('pieSvgContainer').innerHTML = '<p>No shipment data</p>';
+    document.getElementById('pieLegendContainer').innerHTML = '';
+    return;
+  }
+
+  const size = 360;
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = 135;
+  let startAngle = -Math.PI / 2;
+
+  let slicesSVG = '';
+  let legendHTML = '';
+
+  sorted.forEach((fe, idx) => {
+    const share = fe.assigned / totalAssigned;
+    const pct = (share * 100).toFixed(1);
+    const sliceAngle = share * Math.PI * 2;
+    const endAngle = startAngle + sliceAngle;
+    const midAngle = startAngle + sliceAngle / 2;
+    const color = palette[idx % palette.length];
+
+    const explodeDist = sorted.length > 1 ? 8 : 0;
+    const ox = Math.cos(midAngle) * explodeDist;
+    const oy = Math.sin(midAngle) * explodeDist;
+
+    if (sorted.length === 1) {
+      slicesSVG += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${color}" />`;
+    } else {
+      const x1 = cx + ox + radius * Math.cos(startAngle);
+      const y1 = cy + oy + radius * Math.sin(startAngle);
+      const x2 = cx + ox + radius * Math.cos(endAngle);
+      const y2 = cy + oy + radius * Math.sin(endAngle);
+      const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+      slicesSVG += `<path d="M ${cx + ox} ${cy + oy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${color}" stroke="#ffffff" stroke-width="2" style="filter: drop-shadow(3px 5px 4px rgba(0,0,0,0.22));" />`;
+    }
+
+    if (share >= 0.06) {
+      const lx = cx + ox + (radius * 0.62) * Math.cos(midAngle);
+      const ly = cy + oy + (radius * 0.62) * Math.sin(midAngle);
+      slicesSVG += `<text x="${lx}" y="${ly}" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle" style="text-shadow: 0 1px 3px rgba(0,0,0,0.6)">${pct}%</text>`;
+    }
+
+    legendHTML += `<div class="pie-legend-item"><div style="display:flex;align-items:center"><span class="pie-swatch" style="background:${color}"></span><span>${esc(fe.name)}</span></div><div style="text-align:right;color:#17365d">${fe.assigned} pcs <span style="background:#e2e8f0;padding:2px 7px;border-radius:12px;font-size:12px;margin-left:4px">${pct}%</span></div></div>`;
+
+    startAngle = endAngle;
+  });
+
+  document.getElementById('pieSvgContainer').innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="max-width:100%;height:auto">${slicesSVG}</svg>`;
+  document.getElementById('pieLegendContainer').innerHTML = legendHTML;
+}
+
+function renderBarChart() {
+  const sorted = [...data]
+    .map(x => ({ ...x, p: rate(x) }))
+    .sort((a, b) => a.p - b.p);
+
+  if (!sorted.length) {
+    document.getElementById('barSvgContainer').innerHTML = '<p>No FE records found</p>';
+    return;
+  }
+
+  const barW = 86;
+  const gap = 16;
+  const padLeft = 52;
+  const padRight = 30;
+  const padTop = 44;
+  const padBottom = 56;
+  const chartH = 290;
+  const chartW = Math.max(640, padLeft + padRight + sorted.length * (barW + gap));
+  const totalH = padTop + chartH + padBottom;
+
+  function barColor(p) {
+    if (p < 75) return '#e53935';
+    if (p < 85) return '#fb8c00';
+    if (p < 95) return '#2e7d32';
+    return '#1e4e8c';
+  }
+
+  let gridSVG = '';
+  [0, 25, 50, 75, 100].forEach(val => {
+    const y = padTop + chartH - (val / 100) * chartH;
+    gridSVG += `<line x1="${padLeft}" y1="${y}" x2="${chartW - padRight}" y2="${y}" stroke="#e2e8f0" stroke-width="1" /><text x="${padLeft - 8}" y="${y + 4}" fill="#64748b" font-size="11" font-weight="700" text-anchor="end">${val}%</text>`;
+  });
+
+  const targetY = padTop + chartH - (89 / 100) * chartH;
+
+  let barsSVG = '';
+  sorted.forEach((fe, idx) => {
+    const x = padLeft + idx * (barW + gap) + 8;
+    const clampedP = Math.min(100, Math.max(0, fe.p));
+    const h = Math.max(18, (clampedP / 100) * chartH);
+    const y = padTop + chartH - h;
+    const color = barColor(fe.p);
+    const reached = fe.p >= 89;
+
+    barsSVG += `<polygon points="${x + barW},${y} ${x + barW + 10},${y + 10} ${x + barW + 10},${padTop + chartH} ${x + barW},${padTop + chartH}" fill="#cbd5e1" opacity="0.65" /><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${color}" />`;
+    barsSVG += `<text x="${x + barW / 2}" y="${y - 18}" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle">${fe.p.toFixed(1)}%</text>`;
+    barsSVG += `<text x="${x + barW / 2}" y="${y - 5}" fill="${reached ? '#15803d' : '#b91c1c'}" font-size="10" font-weight="800" text-anchor="middle">${reached ? '✅ 89%+' : `${fe.delivered}/${fe.assigned}`}</text>`;
+
+    const shortName = fe.name.length > 18 ? fe.name.slice(0, 17) + '…' : fe.name;
+    if (h >= 95) {
+      barsSVG += `<text x="${x + barW / 2}" y="${y + h / 2}" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${x + barW / 2} ${y + h / 2})">${esc(shortName)}</text>`;
+    }
+
+    barsSVG += `<rect x="${x - 4}" y="${padTop + chartH}" width="${barW + 8}" height="24" fill="${color}" opacity="0.9" />`;
+    barsSVG += `<text x="${x + barW / 2}" y="${padTop + chartH + 16}" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">${esc(fe.name.split(' ')[0])}</text>`;
+    barsSVG += `<text x="${x + barW / 2}" y="${padTop + chartH + 38}" fill="#334155" font-size="10" font-weight="700" text-anchor="middle">${esc(fe.name.split(' ').slice(1).join(' ').slice(0, 14))}</text>`;
+  });
+
+  const targetLineSVG = `<line x1="${padLeft - 6}" y1="${targetY}" x2="${chartW - padRight + 6}" y2="${targetY}" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="7,5" /><rect x="${chartW - padRight - 108}" y="${targetY - 12}" width="112" height="22" rx="11" fill="#0f172a" /><text x="${chartW - padRight - 52}" y="${targetY + 3}" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">🎯 89% TARGET</text>`;
+
+  document.getElementById('barSvgContainer').innerHTML = `<svg width="${chartW}" height="${totalH}" viewBox="0 0 ${chartW} ${totalH}" style="display:block;margin:0 auto">${gridSVG}${barsSVG}${targetLineSVG}</svg>`;
+}
+
+function getTeluguPerfComment(p) {
+  if (p <= 10) return 'బండి ఇంకా గ్యారేజీలోనే ఆగిపోయింది బాస్ — వెంటనే సీరియస్‌గా స్టార్ట్ చేసి స్పీడ్ అందుకోవాలి!';
+  if (p <= 20) return 'ట్రాక్‌లో లేరు బాస్ — రివర్స్ గేర్ ఆపి సీరియస్‌గా ఫోకస్ పెట్టి స్పీడ్ లేపాలి!';
+  if (p <= 30) return 'సమస్య పెద్దదే బాస్ — పార్సెల్స్‌తో దాగుడుమూతలు ఆపి, సీరియస్‌గా కష్టపడి స్కోర్ పెంచాలి!';
+  if (p <= 40) return 'వార్మప్ అయిపోయింది — స్లో మోషన్ ఆపేసి, సీరియస్‌గా అసలు ఆట మొదలుపెట్టి వేగం పెంచాలి!';
+  if (p <= 50) return 'సగం మాత్రమే పూర్తయింది — మిగిలిన సగం కూడా సీరియస్‌గా పూర్తి చేయాలి, హాఫ్ సెంచరీతో ఆగకూడదు!';
+  if (p <= 60) return 'ఫామ్‌లోకి వచ్చేశారు — ఇదే జోరుతో ఆగకుండా దూసుకుపోండి, టాప్ గేర్ పడాల్సిందే!';
+  if (p <= 70) return 'మంచి ప్రయత్నం, ఇంకాస్త పుష్ కావాలి — 80+ చేరడానికి గట్టిగా ప్రయత్నించాలి, చివరిదాకా పట్టుదల వదలొద్దు!';
+  if (p <= 80) return 'సేఫ్ జోన్‌లో ఉన్నారు — 89% టార్గెట్ కోసం ఇంకొంచెం గట్టిగా కష్టపడాలి, ఫినిషింగ్ టచ్ ఇవ్వాలి!';
+  if (p < 85) return 'సేఫ్ జోన్‌లో ఉన్నారు — 89% టార్గెట్ కోసం ఇంకొంచెం గట్టిగా కష్టపడాలి, ఫినిషింగ్ టచ్ ఇవ్వాలి!';
+  return 'అసలైన హీరో — తిరుగులేని లెజెండ్ — 100% పర్ఫెక్షన్, కిరీటం మీదే!';
+}
+
+function generateTeluguNote() {
+  const assigned = data.reduce((s, x) => s + x.assigned, 0);
+  const delivered = data.reduce((s, x) => s + x.delivered, 0);
+  const required = Math.ceil(assigned * 0.89);
+  const moreNeeded = Math.max(0, required - delivered);
+
+  const lowPerformers = data
+    .map(x => ({ ...x, p: rate(x), req: needed(x), rem: Math.max(0, needed(x) - x.delivered) }))
+    .filter(x => x.p < 89)
+    .sort((a, b) => a.p - b.p);
+
+  const reachedPerformers = data
+    .map(x => ({ ...x, p: rate(x) }))
+    .filter(x => x.p >= 89)
+    .sort((a, b) => b.p - a.p);
+
+  const lines = [];
+  if (moreNeeded > 0) {
+    lines.push(`🎯 మన ఆఫీస్ 89% టార్గెట్ చేరుకోవడానికి ఇంకా *${moreNeeded} డెలివరీలు* కావాలి.`);
+  } else {
+    lines.push(`🎉 అభినందనలు! మన ఆఫీస్ 89% టార్గెట్ పూర్తయింది.`);
+  }
+
+  if (lowPerformers.length > 0) {
+    lines.push('');
+    lines.push(`⚠️ *తక్కువ పెర్ఫార్మెన్స్ ఉన్నవారు (టార్గెట్ రీచ్ అవ్వాల్సిన వారు):*`);
+    lowPerformers.forEach((fe, idx) => {
+      const perfComment = getTeluguPerfComment(fe.p);
+      lines.push(`${idx + 1}. *${fe.name}* – ${fe.delivered}/${fe.assigned} (${fe.p.toFixed(1)}%) | ${perfComment} (89% చేరుకోవడానికి ఇంకా *${fe.rem}* షిప్‌మెంట్స్ చేయాలి)`);
+    });
+    lines.push('');
+    lines.push(`⚡ *ముఖ్య గమనిక:* పైన ఉన్న వారందరూ కొంచెం స్పీడ్ పెంచి, కస్టమర్లకు వెంటనే కాల్ చేసి పార్సెల్స్ త్వరగా డెలివరీ చేయండి. మన ఆఫీస్ టార్గెట్ (89%) మిస్ అవ్వకుండా అందరూ *ఇన్-టైమ్ లో (సమయానికి) వర్క్ ఫినిష్ చేయాలి.* 💪🚀`);
+  } else {
+    lines.push('');
+    lines.push(`🌟 *సూపర్ టీమ్!* అందరూ 89% టార్గెట్ దాటేశారు. ఇదే స్పీడ్‌తో మిగిలిన పార్సెల్స్ కూడా త్వరగా ఫినిష్ చేయండి! 👏`);
+  }
+
+  if (reachedPerformers.length > 0) {
+    lines.push('');
+    lines.push(`🏆 *89% టార్గెట్ రీచ్ అయినవారు:*`);
+    reachedPerformers.forEach((fe, idx) => {
+      const perfComment = getTeluguPerfComment(fe.p);
+      lines.push(`${idx + 1}. *${fe.name}* (${fe.p.toFixed(1)}%) – ${perfComment}`);
+    });
+  }
+
+  document.getElementById('teluguNote').value = lines.join('\n');
+}
+
+function copyTeluguNote() {
+  const ta = document.getElementById('teluguNote');
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(ta.value).then(() => {
+    alert('✅ తెలుగు మెసేజ్ కాపీ అయింది!');
+  }).catch(() => {
+    document.execCommand('copy');
+    alert('✅ తెలుగు మెసేజ్ కాపీ అయింది!');
+  });
+}
+
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+if (isIOS || !window.showDirectoryPicker) {
+  const btnF = document.getElementById('btnSelectFolder');
+  const btnR = document.getElementById('btnRefreshFolder');
+  const hint = document.getElementById('importHint');
+  if (btnF) btnF.style.display = 'none';
+  if (btnR) btnR.style.display = 'none';
+  if (hint) hint.textContent = '📱 iPhone / Mobile: పైన ఉన్న "CHOOSE FILE" బటన్ నొక్కి Files యాప్ నుండి Excel (.xlsx/.csv) లేదా Valmo JSON ఫైల్ ఎంచుకోండి.';
+}
+
+function shareToWhatsApp() {
+  const text = document.getElementById('teluguNote').value;
+  if (isIOS) {
+    window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+}
+
+async function captureElementCanvas(elementId) {
+  if (typeof html2canvas === 'undefined') {
+    throw new Error('Image generator requires internet connection. Use FULL SCREEN (SCREENSHOT) button instead.');
+  }
+  const el = document.getElementById(elementId);
+  return await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+}
+
+async function saveSectionImage(elementId, filePrefix) {
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    if (isIOS) {
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], `${filePrefix}_${new Date().toISOString().slice(0,10)}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filePrefix });
+        } else {
+          const dataUrl = canvas.toDataURL('image/png');
+          const win = window.open();
+          if (win) win.document.write(`<img src="${dataUrl}" style="width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి "Save to Photos" నొక్కండి.</p>`);
+        }
+      }, 'image/png');
+      return;
+    }
+    const link = document.createElement('a');
+    link.download = `${filePrefix}_${new Date().toISOString().slice(0,10)}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch (e) {
+    if (e.name !== 'AbortError') alert(e.message);
+  }
+}
+
+async function shareSectionImage(elementId, filePrefix, shareTitle) {
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], `${filePrefix}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: shareTitle });
+      } else if (isIOS) {
+        const dataUrl = canvas.toDataURL('image/png');
+        const win = window.open();
+        if (win) win.document.write(`<img src="${dataUrl}" style="width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి Share / Save చేసుకోండి.</p>`);
+      } else {
+        const link = document.createElement('a');
+        link.download = `${filePrefix}_${new Date().toISOString().slice(0,10)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        alert('📥 ఇమేజ్ డౌన్‌లోడ్ అయింది! ఇప్పుడు WhatsApp Web ఓపెన్ అవుతుంది, అక్కడ ఈ ఫోటోను అటాచ్ చేసి సెండ్ చేయండి.');
+        window.open('https://web.whatsapp.com/', '_blank');
+      }
+    }, 'image/png');
+  } catch (e) {
+    if (e.name !== 'AbortError') alert(e.message);
+  }
+}
+
+function openSingleView(elementId, titleText) {
+  const src = document.getElementById(elementId);
+  const modal = document.getElementById('singleViewModal');
+  const content = document.getElementById('singleViewContent');
+  document.getElementById('singleViewTitle').textContent = titleText;
+  content.innerHTML = '';
+  const clone = src.cloneNode(true);
+  clone.id = elementId + '_preview';
+  content.appendChild(clone);
+
+  document.getElementById('modalSaveBtn').onclick = () => saveSectionImage(elementId, titleText.replace(/\s+/g, '_'));
+  document.getElementById('modalShareBtn').onclick = () => shareSectionImage(elementId, titleText.replace(/\s+/g, '_'), titleText);
+
+  modal.classList.add('open');
+}
+
+function closeSingleView() {
+  document.getElementById('singleViewModal').classList.remove('open');
+}
+
+function render() {
+  updateSubtitleDate();
+  const assigned = data.reduce((s, x) => s + x.assigned, 0);
+  const delivered = data.reduce((s, x) => s + x.delivered, 0);
+  const required = Math.ceil(assigned * 0.89);
+
+  document.getElementById('hubAssigned').textContent = assigned.toLocaleString();
+  document.getElementById('hubDelivered').textContent = delivered.toLocaleString();
+  document.getElementById('hubPct').textContent = (assigned ? (delivered / assigned) * 100 : 0).toFixed(2) + '%';
+  document.getElementById('hubRequired').textContent = required.toLocaleString();
+  document.getElementById('hubMore').textContent = Math.max(0, required - delivered).toLocaleString();
+
+  let a = data
+    .map((x, i) => ({ ...x, i, p: rate(x) }))
+    .filter(x => x.name.toLowerCase().includes(document.getElementById('search').value.toLowerCase()));
+
+  let f = document.getElementById('filter').value;
+  let s = document.getElementById('sort').value;
+
+  if (f === 'red') a = a.filter(x => x.p < 75);
+  if (f === 'yellow') a = a.filter(x => x.p >= 75 && x.p < 85);
+  if (f === 'green') a = a.filter(x => x.p >= 85 && x.p < 95);
+  if (f === 'elite') a = a.filter(x => x.p >= 95);
+  if (f === 'target') a = a.filter(x => x.p < 89);
+
+  a.sort((x, y) => s === 'name' ? x.name.localeCompare(y.name) : s === 'low' ? x.p - y.p : y.p - x.p);
+
+  document.getElementById('tableRows').innerHTML = a.map(x => `<tr class="perf-${cls(x.p)}"><td><div class="fe-cell">${badgeHTML(x.p)}<span>${esc(x.name)}</span></div></td><td class="num">${x.assigned}</td><td class="num">${x.delivered}</td><td class="num"><span class="status">${x.p.toFixed(2)}%</span></td><td class="num">${needed(x)}</td><td style="text-align:center"><span class="status">${comment(x.p)}</span></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">No FE records found</td></tr>';
+
+  renderPieChart();
+  renderBarChart();
+  generateTeluguNote();
+}
+
+function toNum(v) {
+  const n = Number(String(v ?? '').replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function parseRecords(rows) {
+  const next = [];
+  for (const r of rows) {
+    const keys = Object.keys(r);
+    const nameKey = keys.find(k => /fe\s*name|name|rider|boy|executive/i.test(k)) || keys[0];
+    const locKey = keys.find(k => /location|hub|dc|office/i.test(k));
+    const assKey = keys.find(k => /assigned|ofd|total/i.test(k)) || keys[3];
+    const delKey = keys.find(k => /delivered|del\b/i.test(k)) || keys[5];
+
+    const name = String(r[nameKey] ?? '').trim();
+    const loc = locKey ? String(r[locKey] ?? '').trim() : '';
+    if (!name || /^total$/i.test(name)) continue;
+    if (loc && !/(^|\/)TIU(\/|$)/i.test(loc)) continue;
+
+    const assigned = toNum(r[assKey]);
+    const delivered = toNum(r[delKey]);
+    if (assigned < 0 || delivered < 0 || delivered > assigned) {
+      throw new Error('Invalid assigned/delivered values for ' + name);
+    }
+    next.push({ name, assigned, delivered });
+  }
+  if (!next.length) throw new Error('No valid FE records found in the file.');
+  return next;
+}
+
+function importAnyFile(file) {
+  if (!file) return;
+  const status = document.getElementById('uploadStatus');
+  if (file.name.toLowerCase().endsWith('.json')) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const json = JSON.parse(e.target.result);
+        const rows = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : null);
+        if (!rows) throw new Error('JSON format not recognised.');
+        data = parseRecords(rows);
+        persist();
+        render();
+        status.textContent = 'SUCCESS: ' + data.length + ' FE RECORDS IMPORTED FROM ' + file.name;
+      } catch (err) {
+        status.textContent = 'IMPORT FAILED: ' + err.message;
+      }
+    };
+    reader.readAsText(file);
+  } else {
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        if (typeof XLSX === 'undefined') throw new Error('Excel library not loaded. Check internet connection or use JSON file.');
+        const book = XLSX.read(e.target.result, { type: 'array' });
+        const sheet = book.Sheets[book.SheetNames.includes('Query result') ? 'Query result' : book.SheetNames[0]];
+        const jsonRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+        if (jsonRows.length && Object.keys(jsonRows[0]).some(k => /fe|name|assigned|delivered/i.test(k))) {
+          data = parseRecords(jsonRows);
+        } else {
+          const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          const next = [];
+          for (let i = 1; i < matrix.length; i++) {
+            const row = matrix[i], name = String(row[0] ?? '').trim();
+            const assigned = toNum(row[3]), delivered = toNum(row[5]);
+            if (!name || /^total$/i.test(name)) continue;
+            next.push({ name, assigned, delivered });
+          }
+          if (!next.length) throw new Error('No FE records found in columns A, D, F.');
+          data = next;
+        }
+        persist();
+        render();
+        status.textContent = 'SUCCESS: ' + data.length + ' FE RECORDS IMPORTED FROM ' + file.name;
+      } catch (err) {
+        status.textContent = 'UPLOAD FAILED: ' + err.message;
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+}
+
+let valmoDirHandle = null;
+const DB_NAME = 'tiu-valmo-folder-db';
+function openHandleDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('handles');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function storeFolderHandle(handle) {
+  const db = await openHandleDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('handles', 'readwrite');
+    tx.objectStore('handles').put(handle, 'valmo');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getFolderHandle() {
+  const db = await openHandleDB();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction('handles').objectStore('handles').get('valmo');
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function chooseValmoFolder() {
+  const status = document.getElementById('uploadStatus');
+  try {
+    if (!window.showDirectoryPicker) throw new Error('Folder selection is supported in Chrome/Edge.');
+    valmoDirHandle = await window.showDirectoryPicker({ id: 'valmo-reports', mode: 'read' });
+    await storeFolderHandle(valmoDirHandle);
+    status.textContent = 'Folder selected. Loading latest JSON report...';
+    await loadLatestValmoJSON();
+  } catch (e) {
+    status.textContent = e.name === 'AbortError' ? 'Folder selection cancelled.' : 'FOLDER ERROR: ' + e.message;
+  }
+}
+async function loadLatestValmoJSON() {
+  const status = document.getElementById('uploadStatus');
+  try {
+    if (!valmoDirHandle) valmoDirHandle = await getFolderHandle();
+    if (!valmoDirHandle) throw new Error('First click SELECT VALMO FOLDER and choose E:\\valmo.');
+    let permission = await valmoDirHandle.queryPermission({ mode: 'read' });
+    if (permission !== 'granted') permission = await valmoDirHandle.requestPermission({ mode: 'read' });
+    if (permission !== 'granted') throw new Error('Folder permission not granted.');
+    const files = [];
+    for await (const [name, handle] of valmoDirHandle.entries()) {
+      if (handle.kind === 'file' && name.toLowerCase().endsWith('.json')) {
+        const f = await handle.getFile();
+        files.push({ name, handle, file: f, modified: f.lastModified });
+      }
+    }
+    if (!files.length) throw new Error('No .json files found in E:\\valmo.');
+    files.sort((a, b) => b.modified - a.modified);
+    const latest = files[0];
+    const json = JSON.parse(await latest.file.text());
+    const rows = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : null);
+    data = parseRecords(rows);
+    persist();
+    render();
+    status.textContent = 'SUCCESS: ' + data.length + ' TIU FE RECORDS IMPORTED FROM ' + latest.name;
+  } catch (e) {
+    status.textContent = 'IMPORT FAILED: ' + e.message;
+  }
+}
+
+function saveFE() {
+  const name = document.getElementById('feName').value.trim();
+  const assigned = Number(document.getElementById('feAssigned').value);
+  const delivered = Number(document.getElementById('feDelivered').value);
+  if (!name || !Number.isInteger(assigned) || !Number.isInteger(delivered) || assigned < 0 || delivered < 0 || delivered > assigned) {
+    alert('Enter FE name and valid whole numbers. Delivered cannot exceed assigned.');
+    return;
+  }
+  const idx = data.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+  if (idx >= 0) data[idx] = { name: data[idx].name, assigned, delivered };
+  else data.push({ name, assigned, delivered });
+  persist();
+  clearForm();
+  render();
+}
+
+function clearForm() {
+  ['feName', 'feAssigned', 'feDelivered'].forEach(id => document.getElementById(id).value = '');
+}
+
+async function exportCSV() {
+  const rows = [
+    ['FE Name', 'Waybills Assigned', 'Waybills Delivered', 'Delivery %', 'Required Deliveries @ 89%', 'Performance'],
+    ...data.map(x => [x.name, x.assigned, x.delivered, rate(x).toFixed(2) + '%', needed(x), comment(rate(x))])
+  ];
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  if (isIOS && navigator.canShare) {
+    const file = new File([blob], 'TIU_DC_FE_Performance.csv', { type: 'text/csv' });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'TIU DC Performance CSV' });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'TIU_DC_FE_Performance.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+render();
+</script>
+</body>
+</html>
