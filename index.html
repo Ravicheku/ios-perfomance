@@ -237,8 +237,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 </section>
 
 <!-- DATA IMPORT & MANUAL CONTROLS -->
-
-
 <section class="section-card">
   <h2 style="margin:0 0 12px;color:#17365d">✍️ ADD / UPDATE FE MANUALLY</h2>
   <div class="entrygrid">
@@ -562,7 +560,31 @@ async function captureElementCanvas(elementId) {
     throw new Error('Image generator requires internet connection. Use FULL SCREEN (SCREENSHOT) button instead.');
   }
   const el = document.getElementById(elementId);
-  return await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+  const wraps = el.querySelectorAll('.tablewrap, .bar-wrap');
+  const prevStyles = [];
+
+  wraps.forEach(w => {
+    prevStyles.push({ el: w, overflow: w.style.overflow, width: w.style.width });
+    w.style.overflow = 'visible';
+    w.style.width = 'max-content';
+  });
+
+  const fullWidth = Math.max(el.scrollWidth, 860);
+
+  try {
+    return await html2canvas(el, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      width: fullWidth,
+      windowWidth: fullWidth + 40
+    });
+  } finally {
+    prevStyles.forEach(item => {
+      item.el.style.overflow = item.overflow;
+      item.el.style.width = item.width;
+    });
+  }
 }
 
 async function saveSectionImage(elementId, filePrefix) {
@@ -621,8 +643,16 @@ function openSingleView(elementId, titleText) {
   const content = document.getElementById('singleViewContent');
   document.getElementById('singleViewTitle').textContent = titleText;
   content.innerHTML = '';
+  content.style.overflowX = 'auto';
+
   const clone = src.cloneNode(true);
   clone.id = elementId + '_preview';
+  clone.style.width = 'max-content';
+  clone.style.minWidth = '100%';
+  clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
+    w.style.overflow = 'visible';
+    w.style.width = 'max-content';
+  });
   content.appendChild(clone);
 
   document.getElementById('modalSaveBtn').onclick = () => saveSectionImage(elementId, titleText.replace(/\s+/g, '_'));
