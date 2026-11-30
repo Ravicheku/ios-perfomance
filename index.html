@@ -274,9 +274,9 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 
 <script>
 const original = [
-  {"name": "Burugupalli Hari Manikanta", "assigned": 73, "delivered": 2},
+  {"name": "Burugupalli Hari Manikanta", "assigned": 73, "delivered": 5},
   {"name": "subramanyam rupa", "assigned": 72, "delivered": 7},
-  {"name": "rajesh rajesh", "assigned": 73, "delivered": 28}
+  {"name": "rajesh rajesh", "assigned": 73, "delivered": 29}
 ];
 
 let data = loadData();
@@ -579,31 +579,53 @@ async function captureElementCanvas(elementId) {
   if (typeof html2canvas === 'undefined') {
     throw new Error('Image generator requires internet connection. Use FULL SCREEN (SCREENSHOT) button instead.');
   }
-  const el = document.getElementById(elementId);
-  const wraps = el.querySelectorAll('.tablewrap, .bar-wrap');
-  const prevStyles = [];
+  const srcEl = document.getElementById(elementId);
+  if (!srcEl) throw new Error('Element not found: ' + elementId);
 
-  wraps.forEach(w => {
-    prevStyles.push({ el: w, overflow: w.style.overflow, width: w.style.width });
+  const stage = document.createElement('div');
+  stage.style.position = 'fixed';
+  stage.style.left = '-99999px';
+  stage.style.top = '0';
+  stage.style.zIndex = '-1';
+  stage.style.background = '#ffffff';
+  stage.style.padding = '12px';
+  stage.style.display = 'inline-block';
+
+  const clone = srcEl.cloneNode(true);
+  clone.style.display = 'inline-block';
+  clone.style.width = 'auto';
+  clone.style.maxWidth = 'none';
+  clone.style.overflow = 'visible';
+
+  clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
+    w.style.display = 'inline-block';
+    w.style.width = 'auto';
+    w.style.maxWidth = 'none';
     w.style.overflow = 'visible';
-    w.style.width = 'max-content';
   });
 
-  const fullWidth = el.scrollWidth;
+  stage.appendChild(clone);
+  document.body.appendChild(stage);
+
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  const w = Math.ceil(stage.scrollWidth);
+  const h = Math.ceil(stage.scrollHeight);
 
   try {
-    return await html2canvas(el, {
+    return await html2canvas(stage, {
       scale: 2,
       backgroundColor: '#ffffff',
       useCORS: true,
-      width: fullWidth,
-      windowWidth: fullWidth + 40
+      width: w,
+      height: h,
+      windowWidth: w + 100,
+      windowHeight: h + 100,
+      scrollX: 0,
+      scrollY: 0
     });
   } finally {
-    prevStyles.forEach(item => {
-      item.el.style.overflow = item.overflow;
-      item.el.style.width = item.width;
-    });
+    document.body.removeChild(stage);
   }
 }
 
@@ -666,10 +688,14 @@ function openSingleView(elementId, titleText) {
 
   const clone = src.cloneNode(true);
   clone.id = elementId + '_preview';
-  clone.style.width = 'max-content';
+  clone.style.display = 'inline-block';
+  clone.style.width = 'auto';
+  clone.style.maxWidth = 'none';
   clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
+    w.style.display = 'inline-block';
+    w.style.width = 'auto';
+    w.style.maxWidth = 'none';
     w.style.overflow = 'visible';
-    w.style.width = 'max-content';
   });
   content.appendChild(clone);
 
