@@ -35,14 +35,12 @@ button:hover{opacity:0.92}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .toolbar input{flex:1;min-width:170px}
 
-/* Compact auto-sized table based on text content */
 .tablewrap{display:inline-block;max-width:100%;overflow-x:auto;background:#fff;border:2px solid #aebdce;border-radius:10px;margin-top:8px}
 table{border-collapse:collapse;width:auto;min-width:0}
 th,td{padding:6px 9px;border:1px solid #aebdce;text-align:left;font-size:13px;line-height:1.25;white-space:nowrap}
 th{background:#dce6f1;color:#102947;font-weight:900;text-align:center;font-size:12px}
 td.num{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 
-/* 4 Performance Tiers */
 tr.perf-red td{background:#f8d7da;color:#721c24}
 tr.perf-yellow td{background:#fff0c2;color:#725300}
 tr.perf-green td{background:#d9ead3;color:#245b2a}
@@ -61,28 +59,23 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
 #uploadStatus{font-size:13px;font-weight:700;margin-top:8px;color:#176b39}
 
-/* Visual Capture Boxes */
 .capture-box{background:#ffffff;padding:14px;border-radius:12px;border:1.5px solid #cbd5e1}
 .chart-title-banner{background:linear-gradient(135deg,#17365d,#244f85);color:#fff;padding:12px 16px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .chart-title-banner h3{margin:0;font-size:18px;letter-spacing:.3px}
 .chart-title-banner span{font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:20px}
 
-/* Pie Chart Layout */
 .pie-layout{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:16px;align-items:center}
 @media(max-width:760px){.pie-layout{grid-template-columns:1fr}}
 .pie-legend-list{display:flex;flex-direction:column;gap:6px}
 .pie-legend-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:13px}
 .pie-swatch{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:8px;flex-shrink:0}
 
-/* Stepped Bar Chart Layout */
 .bar-wrap{overflow-x:auto;padding-bottom:6px}
 
-/* WhatsApp Telugu Note Box */
 .wa-box{background:#ecfdf5;border:2px solid #10b981;border-radius:12px;padding:14px;margin-bottom:18px}
 .wa-box h2{color:#065f46;margin:0 0 8px;font-size:17px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .wa-textarea{width:100%;min-height:175px;font-family:Arial,sans-serif;font-size:14px;line-height:1.55;color:#111827;background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;padding:10px;resize:vertical}
 
-/* Full Screen Preview Modal */
 #singleViewModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.92);z-index:9999;padding:14px;overflow:auto;flex-direction:column;align-items:center}
 #singleViewModal.open{display:flex}
 #singleViewBar{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;background:#1e293b;padding:10px 14px;border-radius:10px;color:#fff;flex-wrap:wrap}
@@ -94,7 +87,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 </head>
 <body>
 
-<!-- Single View Modal -->
 <div id="singleViewModal">
   <div id="singleViewBar">
     <strong id="singleViewTitle">PREVIEW</strong>
@@ -107,7 +99,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   <div id="singleViewContent"></div>
 </div>
 
-<!-- 0. IMPORT EXCEL / VALMO JSON -->
 <section class="section-card">
   <h2 style="margin:0 0 10px;color:#17365d">📂 IMPORT EXCEL / VALMO JSON</h2>
   <div class="buttons">
@@ -121,7 +112,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   <div id="uploadStatus"></div>
 </section>
 
-<!-- 1. REPORT TABLE SECTION -->
 <div class="section-card">
   <div class="section-topbar">
     <h2>📋 1. DELIVERY PERFORMANCE REPORT</h2>
@@ -173,7 +163,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   </div>
 </div>
 
-<!-- 2. CIRCLE / PIE CHART SECTION -->
 <div class="section-card">
   <div class="section-topbar">
     <h2>🥧 2. TOTAL SHIPMENTS SHARE (CIRCLE CHART)</h2>
@@ -199,7 +188,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   </div>
 </div>
 
-<!-- 3. STEPPED BAR CHART SECTION -->
 <div class="section-card">
   <div class="section-topbar">
     <h2>📊 3. TARGET 89% LINE & PERFORMANCE BARS</h2>
@@ -226,7 +214,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   </div>
 </div>
 
-<!-- 4. MOTIVATE TELUGU TEXT NOTE -->
 <section class="wa-box">
   <h2>
     <span>💬 4. MOTIVATE TELUGU MESSAGE (తెలుగు నోట్)</span>
@@ -239,7 +226,6 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   <textarea id="teluguNote" class="wa-textarea"></textarea>
 </section>
 
-<!-- DATA IMPORT & MANUAL CONTROLS -->
 <section class="section-card">
   <h2 style="margin:0 0 10px;color:#17365d">✍️ ADD / UPDATE FE MANUALLY</h2>
   <div class="entrygrid">
@@ -321,6 +307,13 @@ function cls(p) {
   if (p < 85) return 'yellow';
   if (p < 95) return 'green';
   return 'elite';
+}
+
+function badgeText(p) {
+  if (p < 75) return 'PUSH';
+  if (p < 85) return 'TARGET';
+  if (p < 95) return 'GREAT';
+  return 'ELITE';
 }
 
 function badgeHTML(p) {
@@ -575,58 +568,200 @@ function shareToWhatsApp() {
   }
 }
 
+function getFilteredSortedRows() {
+  const searchEl = document.getElementById('search');
+  const filterEl = document.getElementById('filter');
+  const sortEl = document.getElementById('sort');
+  const q = searchEl ? searchEl.value.toLowerCase() : '';
+  const f = filterEl ? filterEl.value : 'all';
+  const s = sortEl ? sortEl.value : 'high';
+
+  let a = data
+    .map((x, i) => ({ ...x, i, p: rate(x) }))
+    .filter(x => String(x.name || '').toLowerCase().includes(q));
+
+  if (f === 'red') a = a.filter(x => x.p < 75);
+  if (f === 'yellow') a = a.filter(x => x.p >= 75 && x.p < 85);
+  if (f === 'green') a = a.filter(x => x.p >= 85 && x.p < 95);
+  if (f === 'elite') a = a.filter(x => x.p >= 95);
+  if (f === 'target') a = a.filter(x => x.p < 89);
+
+  a.sort((x, y) => s === 'name' ? String(x.name).localeCompare(String(y.name)) : s === 'low' ? x.p - y.p : y.p - x.p);
+  return a;
+}
+
+function drawPill(ctx, x, y, w, h, text, bg, fg, borderColor) {
+  ctx.save();
+  ctx.beginPath();
+  const r = h / 2;
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  ctx.fillStyle = bg;
+  ctx.fill();
+  if (borderColor) {
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = borderColor;
+    ctx.stroke();
+  }
+  ctx.fillStyle = fg;
+  ctx.font = 'bold 12px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x + w / 2, y + h / 2 + 0.5);
+  ctx.restore();
+}
+
+function buildReportCanvas() {
+  const rows = getFilteredSortedRows();
+  const scale = 2;
+  const pad = 16;
+  const rowH = 34;
+  const headerH = 36;
+
+  const measureCanvas = document.createElement('canvas');
+  const mctx = measureCanvas.getContext('2d');
+  mctx.font = 'bold 13px Arial, sans-serif';
+
+  let maxNameW = 110;
+  rows.forEach(r => {
+    const badgeW = 58;
+    const textW = mctx.measureText(r.name).width;
+    maxNameW = Math.max(maxNameW, textW + badgeW + 30);
+  });
+
+  const colWidths = [
+    Math.ceil(maxNameW),
+    88,
+    92,
+    96,
+    94,
+    170
+  ];
+  const headers = ['FE NAME', 'ASSIGNED', 'DELIVERED', 'DELIVERY %', 'REQ @ 89%', 'PERFORMANCE'];
+  const tableW = colWidths.reduce((a, b) => a + b, 0);
+  const totalW = tableW + pad * 2;
+  const totalH = headerH + Math.max(1, rows.length) * rowH + pad * 2;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = totalW * scale;
+  canvas.height = totalH * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  let curX = pad;
+  let curY = pad;
+
+  // Header row
+  ctx.fillStyle = '#dce6f1';
+  ctx.fillRect(pad, curY, tableW, headerH);
+  ctx.strokeStyle = '#aebdce';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad, curY, tableW, headerH);
+
+  ctx.font = 'bold 12px Arial, sans-serif';
+  ctx.fillStyle = '#102947';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  headers.forEach((h, i) => {
+    const w = colWidths[i];
+    ctx.strokeRect(curX, curY, w, headerH);
+    ctx.fillText(h, curX + w / 2, curY + headerH / 2);
+    curX += w;
+  });
+
+  curY += headerH;
+
+  if (!rows.length) {
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(pad, curY, tableW, rowH);
+    ctx.strokeRect(pad, curY, tableW, rowH);
+    ctx.fillStyle = '#334155';
+    ctx.font = 'bold 13px Arial, sans-serif';
+    ctx.fillText('No FE records found', pad + tableW / 2, curY + rowH / 2);
+    return canvas;
+  }
+
+  const tierColors = {
+    red:    { rowBg: '#f8d7da', text: '#721c24', badgeBg: '#b91c1c' },
+    yellow: { rowBg: '#fff0c2', text: '#725300', badgeBg: '#b45309' },
+    green:  { rowBg: '#d9ead3', text: '#245b2a', badgeBg: '#15803d' },
+    elite:  { rowBg: '#dbeafe', text: '#1e3a8a', badgeBg: '#1d4ed8' }
+  };
+
+  rows.forEach(r => {
+    const tier = cls(r.p);
+    const tc = tierColors[tier];
+    curX = pad;
+
+    ctx.fillStyle = tc.rowBg;
+    ctx.fillRect(pad, curY, tableW, rowH);
+
+    colWidths.forEach((w, i) => {
+      ctx.strokeStyle = '#aebdce';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(curX, curY, w, rowH);
+
+      if (i === 0) {
+        drawPill(ctx, curX + 6, curY + 7, 50, 20, badgeText(r.p), tc.badgeBg, '#ffffff', null);
+        ctx.fillStyle = tc.text;
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(r.name, curX + 63, curY + rowH / 2 + 0.5);
+      } else if (i === 1) {
+        ctx.fillStyle = tc.text;
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(r.assigned), curX + w / 2, curY + rowH / 2 + 0.5);
+      } else if (i === 2) {
+        ctx.fillStyle = tc.text;
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(r.delivered), curX + w / 2, curY + rowH / 2 + 0.5);
+      } else if (i === 3) {
+        const pctStr = r.p.toFixed(2) + '%';
+        drawPill(ctx, curX + (w - 68) / 2, curY + 7, 68, 20, pctStr, 'rgba(255,255,255,0.85)', tc.text, tc.text);
+      } else if (i === 4) {
+        ctx.fillStyle = tc.text;
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(needed(r)), curX + w / 2, curY + rowH / 2 + 0.5);
+      } else if (i === 5) {
+        const cmt = comment(r.p);
+        const pillW = Math.min(w - 12, Math.max(110, cmt.length * 7.5 + 16));
+        drawPill(ctx, curX + (w - pillW) / 2, curY + 7, pillW, 20, cmt, 'rgba(255,255,255,0.85)', tc.text, tc.text);
+      }
+
+      curX += w;
+    });
+
+    curY += rowH;
+  });
+
+  return canvas;
+}
+
 async function captureElementCanvas(elementId) {
+  if (elementId === 'reportCapture') {
+    return buildReportCanvas();
+  }
   if (typeof html2canvas === 'undefined') {
     throw new Error('Image generator requires internet connection. Use FULL SCREEN (SCREENSHOT) button instead.');
   }
-  const srcEl = document.getElementById(elementId);
-  if (!srcEl) throw new Error('Element not found: ' + elementId);
-
-  const stage = document.createElement('div');
-  stage.style.position = 'fixed';
-  stage.style.left = '-99999px';
-  stage.style.top = '0';
-  stage.style.zIndex = '-1';
-  stage.style.background = '#ffffff';
-  stage.style.padding = '12px';
-  stage.style.display = 'inline-block';
-
-  const clone = srcEl.cloneNode(true);
-  clone.style.display = 'inline-block';
-  clone.style.width = 'auto';
-  clone.style.maxWidth = 'none';
-  clone.style.overflow = 'visible';
-
-  clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
-    w.style.display = 'inline-block';
-    w.style.width = 'auto';
-    w.style.maxWidth = 'none';
-    w.style.overflow = 'visible';
-  });
-
-  stage.appendChild(clone);
-  document.body.appendChild(stage);
-
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-  const w = Math.ceil(stage.scrollWidth);
-  const h = Math.ceil(stage.scrollHeight);
-
-  try {
-    return await html2canvas(stage, {
-      scale: 2,
-      backgroundColor: '#ffffff',
-      useCORS: true,
-      width: w,
-      height: h,
-      windowWidth: w + 100,
-      windowHeight: h + 100,
-      scrollX: 0,
-      scrollY: 0
-    });
-  } finally {
-    document.body.removeChild(stage);
-  }
+  const el = document.getElementById(elementId);
+  return await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
 }
 
 async function saveSectionImage(elementId, filePrefix) {
@@ -679,25 +814,25 @@ async function shareSectionImage(elementId, filePrefix, shareTitle) {
   }
 }
 
-function openSingleView(elementId, titleText) {
-  const src = document.getElementById(elementId);
+async function openSingleView(elementId, titleText) {
   const modal = document.getElementById('singleViewModal');
   const content = document.getElementById('singleViewContent');
   document.getElementById('singleViewTitle').textContent = titleText;
   content.innerHTML = '';
 
-  const clone = src.cloneNode(true);
-  clone.id = elementId + '_preview';
-  clone.style.display = 'inline-block';
-  clone.style.width = 'auto';
-  clone.style.maxWidth = 'none';
-  clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
-    w.style.display = 'inline-block';
-    w.style.width = 'auto';
-    w.style.maxWidth = 'none';
-    w.style.overflow = 'visible';
-  });
-  content.appendChild(clone);
+  if (elementId === 'reportCapture') {
+    const c = buildReportCanvas();
+    c.style.width = 'auto';
+    c.style.maxWidth = 'none';
+    c.style.height = 'auto';
+    c.style.display = 'block';
+    content.appendChild(c);
+  } else {
+    const src = document.getElementById(elementId);
+    const clone = src.cloneNode(true);
+    clone.id = elementId + '_preview';
+    content.appendChild(clone);
+  }
 
   document.getElementById('modalSaveBtn').onclick = () => saveSectionImage(elementId, titleText.replace(/\s+/g, '_'));
   document.getElementById('modalShareBtn').onclick = () => shareSectionImage(elementId, titleText.replace(/\s+/g, '_'), titleText);
@@ -721,24 +856,7 @@ function render() {
   document.getElementById('hubRequired').textContent = required.toLocaleString();
   document.getElementById('hubMore').textContent = Math.max(0, required - delivered).toLocaleString();
 
-  const searchEl = document.getElementById('search');
-  const filterEl = document.getElementById('filter');
-  const sortEl = document.getElementById('sort');
-  const q = searchEl ? searchEl.value.toLowerCase() : '';
-  const f = filterEl ? filterEl.value : 'all';
-  const s = sortEl ? sortEl.value : 'high';
-
-  let a = data
-    .map((x, i) => ({ ...x, i, p: rate(x) }))
-    .filter(x => String(x.name || '').toLowerCase().includes(q));
-
-  if (f === 'red') a = a.filter(x => x.p < 75);
-  if (f === 'yellow') a = a.filter(x => x.p >= 75 && x.p < 85);
-  if (f === 'green') a = a.filter(x => x.p >= 85 && x.p < 95);
-  if (f === 'elite') a = a.filter(x => x.p >= 95);
-  if (f === 'target') a = a.filter(x => x.p < 89);
-
-  a.sort((x, y) => s === 'name' ? String(x.name).localeCompare(String(y.name)) : s === 'low' ? x.p - y.p : y.p - x.p);
+  const a = getFilteredSortedRows();
 
   document.getElementById('tableRows').innerHTML = a.map(x => `<tr class="perf-${cls(x.p)}"><td><div class="fe-cell">${badgeHTML(x.p)}<span>${esc(x.name)}</span></div></td><td class="num">${x.assigned}</td><td class="num">${x.delivered}</td><td class="num"><span class="status">${x.p.toFixed(2)}%</span></td><td class="num">${needed(x)}</td><td style="text-align:center"><span class="status">${comment(x.p)}</span></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">No FE records found</td></tr>';
 
