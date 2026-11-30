@@ -10,34 +10,36 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
-:root{font-family:Arial,sans-serif;color:#101828;background:#f2f5f9;font-size:15px}
+:root{font-family:Arial,sans-serif;color:#101828;background:#f2f5f9;font-size:14px}
 *{box-sizing:border-box}
-body{margin:0;padding:20px}
-.section-card{background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
-.section-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
-.section-topbar h2{margin:0;font-size:20px;color:#17365d;display:flex;align-items:center;gap:8px}
-.mainhead{background:#17365d;color:white;padding:18px 22px;border-radius:12px;border:2px solid #102947;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.mainhead h1{font-size:26px;margin:0 0 5px;letter-spacing:.3px}
-.mainhead p{margin:0;color:#ffffff;font-size:14px;font-weight:600}
+body{margin:0;padding:16px}
+.section-card{background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+.section-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+.section-topbar h2{margin:0;font-size:18px;color:#17365d;display:flex;align-items:center;gap:8px}
+.mainhead{background:#17365d;color:white;padding:16px 20px;border-radius:12px;border:2px solid #102947;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.mainhead h1{font-size:22px;margin:0 0 4px;letter-spacing:.3px}
+.mainhead p{margin:0;color:#ffffff;font-size:13px;font-weight:600}
 .buttons{display:flex;gap:8px;flex-wrap:wrap}
-button,input,select,textarea{font:inherit;font-size:14px;padding:10px 13px;border:1px solid #c4cfdd;border-radius:8px;background:#fff}
+button,input,select,textarea{font:inherit;font-size:13px;padding:8px 11px;border:1px solid #c4cfdd;border-radius:8px;background:#fff}
 button{background:#17365d;color:white;border:1px solid #102947;cursor:pointer;font-weight:700;transition:0.15s}
 button:hover{opacity:0.92}
 .secondary{background:#e8eef6;color:#17365d;border:1px solid #c4cfdd}
 .whatsapp-btn{background:#128c7e;border-color:#0e6f64;color:#fff}
 .save-btn{background:#2563eb;border-color:#1d4ed8;color:#fff}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:15px 0}
-.metric{background:#fff;border:2px solid #aebdce;border-radius:12px;padding:14px;min-height:86px}
-.metric .label{font-size:12px;color:#344054;font-weight:800;letter-spacing:.2px}
-.metric .number{font-size:29px;font-weight:800;margin-top:6px;color:#17365d;font-variant-numeric:tabular-nums}
-.entrygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.entrygrid label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#344054;font-weight:700}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.toolbar input{flex:1;min-width:190px}
-.tablewrap{overflow-x:auto;background:#fff;border:2px solid #aebdce;border-radius:12px;margin-top:12px}
-table{border-collapse:collapse;width:100%;min-width:820px}
-th,td{padding:12px 11px;border:1px solid #aebdce;text-align:left;font-size:15px;line-height:1.4}
-th{background:#dce6f1;color:#102947;font-weight:900;text-align:center;white-space:nowrap;font-size:13px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.metric{background:#fff;border:2px solid #aebdce;border-radius:10px;padding:10px 12px;min-height:70px}
+.metric .label{font-size:11px;color:#344054;font-weight:800;letter-spacing:.2px}
+.metric .number{font-size:24px;font-weight:800;margin-top:4px;color:#17365d;font-variant-numeric:tabular-nums}
+.entrygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.entrygrid label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#344054;font-weight:700}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toolbar input{flex:1;min-width:170px}
+
+/* Compact auto-sized table based on text content */
+.tablewrap{display:inline-block;max-width:100%;overflow-x:auto;background:#fff;border:2px solid #aebdce;border-radius:10px;margin-top:8px}
+table{border-collapse:collapse;width:auto;min-width:0}
+th,td{padding:6px 9px;border:1px solid #aebdce;text-align:left;font-size:13px;line-height:1.25;white-space:nowrap}
+th{background:#dce6f1;color:#102947;font-weight:900;text-align:center;font-size:12px}
 td.num{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 4 Performance Tiers */
@@ -46,53 +48,53 @@ tr.perf-yellow td{background:#fff0c2;color:#725300}
 tr.perf-green td{background:#d9ead3;color:#245b2a}
 tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 
-.fe-cell{display:flex;align-items:center;gap:8px;font-weight:800}
-.fe-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;letter-spacing:.2px;box-shadow:0 1px 2px #00000018}
+.fe-cell{display:inline-flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}
+.fe-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;letter-spacing:.2px;box-shadow:0 1px 2px #00000018}
 .badge-red{background:#b91c1c;color:#fff}
 .badge-yellow{background:#b45309;color:#fff}
 .badge-green{background:#15803d;color:#fff}
 .badge-elite{background:#1d4ed8;color:#fff}
 
-.status{display:inline-block;padding:5px 10px;border:1px solid currentColor;border-radius:18px;font-size:13px;font-weight:900;background:#ffffffcc}
-.hint{font-size:14px;color:#344054;line-height:1.6;margin-top:10px;font-weight:500}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px;font-weight:800}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
-#uploadStatus{font-size:13px;font-weight:700;margin-top:10px;color:#176b39}
+.status{display:inline-block;padding:3px 8px;border:1px solid currentColor;border-radius:14px;font-size:12px;font-weight:900;background:#ffffffcc;white-space:nowrap}
+.hint{font-size:13px;color:#344054;line-height:1.5;margin-top:8px;font-weight:500}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:12px;font-weight:800}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#uploadStatus{font-size:13px;font-weight:700;margin-top:8px;color:#176b39}
 
 /* Visual Capture Boxes */
-.capture-box{background:#ffffff;padding:18px;border-radius:12px;border:1.5px solid #cbd5e1}
-.chart-title-banner{background:linear-gradient(135deg,#17365d,#244f85);color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.chart-title-banner h3{margin:0;font-size:20px;letter-spacing:.3px}
-.chart-title-banner span{font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:20px}
+.capture-box{background:#ffffff;padding:14px;border-radius:12px;border:1.5px solid #cbd5e1}
+.chart-title-banner{background:linear-gradient(135deg,#17365d,#244f85);color:#fff;padding:12px 16px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.chart-title-banner h3{margin:0;font-size:18px;letter-spacing:.3px}
+.chart-title-banner span{font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:20px}
 
 /* Pie Chart Layout */
-.pie-layout{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:20px;align-items:center}
+.pie-layout{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:16px;align-items:center}
 @media(max-width:760px){.pie-layout{grid-template-columns:1fr}}
-.pie-legend-list{display:flex;flex-direction:column;gap:8px}
-.pie-legend-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px}
-.pie-swatch{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:8px;flex-shrink:0}
+.pie-legend-list{display:flex;flex-direction:column;gap:6px}
+.pie-legend-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:13px}
+.pie-swatch{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:8px;flex-shrink:0}
 
 /* Stepped Bar Chart Layout */
 .bar-wrap{overflow-x:auto;padding-bottom:6px}
 
 /* WhatsApp Telugu Note Box */
-.wa-box{background:#ecfdf5;border:2px solid #10b981;border-radius:12px;padding:16px;margin-bottom:20px}
-.wa-box h2{color:#065f46;margin:0 0 8px;font-size:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.wa-textarea{width:100%;min-height:185px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111827;background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;padding:12px;resize:vertical}
+.wa-box{background:#ecfdf5;border:2px solid #10b981;border-radius:12px;padding:14px;margin-bottom:18px}
+.wa-box h2{color:#065f46;margin:0 0 8px;font-size:17px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wa-textarea{width:100%;min-height:175px;font-family:Arial,sans-serif;font-size:14px;line-height:1.55;color:#111827;background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;padding:10px;resize:vertical}
 
-/* Full Screen Preview Modal for Single Element Screenshot/Share */
-#singleViewModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.92);z-index:9999;padding:16px;overflow-y:auto;flex-direction:column;align-items:center}
+/* Full Screen Preview Modal */
+#singleViewModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.92);z-index:9999;padding:14px;overflow:auto;flex-direction:column;align-items:center}
 #singleViewModal.open{display:flex}
-#singleViewBar{width:100%;max-width:1050px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;background:#1e293b;padding:10px 14px;border-radius:10px;color:#fff;flex-wrap:wrap}
-#singleViewContent{width:100%;max-width:1050px;background:#fff;border-radius:12px;padding:10px}
+#singleViewBar{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;background:#1e293b;padding:10px 14px;border-radius:10px;color:#fff;flex-wrap:wrap}
+#singleViewContent{max-width:100%;background:#fff;border-radius:12px;padding:10px;overflow:auto}
 
-@media(max-width:600px){body{padding:10px}.mainhead h1{font-size:20px}th,td{font-size:13px;padding:9px 7px}.metric .number{font-size:23px}input,select,textarea{font-size:16px}}
+@media(max-width:600px){body{padding:10px}.mainhead h1{font-size:19px}th,td{font-size:12px;padding:5px 7px}.metric .number{font-size:21px}input,select,textarea{font-size:16px}}
 .tablewrap,.bar-wrap{-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
 
-<!-- Single View Modal for clean screenshot or share -->
+<!-- Single View Modal -->
 <div id="singleViewModal">
   <div id="singleViewBar">
     <strong id="singleViewTitle">PREVIEW</strong>
@@ -105,14 +107,15 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
   <div id="singleViewContent"></div>
 </div>
 
-<!-- 0. IMPORT EXCEL / VALMO JSON (FIRST) -->
+<!-- 0. IMPORT EXCEL / VALMO JSON -->
 <section class="section-card">
-  <h2 style="margin:0 0 12px;color:#17365d">📂 IMPORT EXCEL / VALMO JSON</h2>
+  <h2 style="margin:0 0 10px;color:#17365d">📂 IMPORT EXCEL / VALMO JSON</h2>
   <div class="buttons">
     <button id="btnSelectFolder" onclick="chooseValmoFolder()">SELECT VALMO FOLDER (E:\valmo)</button>
     <button id="btnRefreshFolder" class="secondary" onclick="loadLatestValmoJSON()">REFRESH LATEST JSON</button>
-    <label for="dataFile" style="display:inline-flex;align-items:center;gap:6px;background:#17365d;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px">📁 CHOOSE FILE (.XLSX / .CSV / .JSON)</label>
+    <label for="dataFile" style="display:inline-flex;align-items:center;gap:6px;background:#17365d;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">📁 CHOOSE FILE (.XLSX / .CSV / .JSON)</label>
     <input id="dataFile" type="file" accept=".xlsx,.xls,.csv,.json,application/json,text/csv,text/plain" onchange="importAnyFile(this.files[0])" style="display:none">
+    <button class="secondary" onclick="resetSavedData()">↺ RESET DEMO</button>
   </div>
   <div class="hint" id="importHint">మీరు Excel (.xlsx/.csv) ఫైల్ లేదా Valmo JSON ఫైల్‌ను నేరుగా ఎంచుకోవచ్చు, లేదా E:\valmo ఫోల్డర్ సెలెక్ట్ చేసి REFRESH LATEST JSON క్లిక్ చేయవచ్చు.</div>
   <div id="uploadStatus"></div>
@@ -129,7 +132,7 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
     </div>
   </div>
 
-  <header class="mainhead" style="margin-bottom:14px">
+  <header class="mainhead" style="margin-bottom:12px">
     <div>
       <h1>TIU DC – DELIVERY PERFORMANCE REPORT</h1>
       <p id="reportSubtitle">FE-Wise Performance | Hub Total | Daily Target: 89%</p>
@@ -151,16 +154,16 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
     <span><i class="dot" style="background:#2563eb"></i>95%+ – Elite Performers</span>
   </div>
 
-  <div id="reportCapture" class="capture-box" style="padding:0;border:none">
+  <div id="reportCapture" class="capture-box" style="padding:10px;display:inline-block;max-width:100%">
     <div class="tablewrap" style="margin-top:0">
       <table>
         <thead>
           <tr>
             <th>FE NAME</th>
-            <th>WAYBILLS ASSIGNED</th>
-            <th>WAYBILLS DELIVERED</th>
+            <th>ASSIGNED</th>
+            <th>DELIVERED</th>
             <th>DELIVERY %</th>
-            <th>REQUIRED @ 89%</th>
+            <th>REQ @ 89%</th>
             <th>PERFORMANCE</th>
           </tr>
         </thead>
@@ -186,7 +189,7 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
       <h3>TIU DC – TOTAL SHIPMENTS LOAD DISTRIBUTION</h3>
       <span id="circleTotalBadge">Total: 0 Shipments</span>
     </div>
-    <p style="margin:0 0 14px;font-size:13px;color:#475569;font-weight:700">
+    <p style="margin:0 0 12px;font-size:13px;color:#475569;font-weight:700">
       ఎవరు ఎక్కువ పార్సెల్స్ (Waybills Assigned) వేసుకున్నారో వారికి సర్కిల్‌లో పెద్ద భాగం (Slice) కనిపిస్తుంది:
     </p>
     <div class="pie-layout">
@@ -238,21 +241,21 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
 
 <!-- DATA IMPORT & MANUAL CONTROLS -->
 <section class="section-card">
-  <h2 style="margin:0 0 12px;color:#17365d">✍️ ADD / UPDATE FE MANUALLY</h2>
+  <h2 style="margin:0 0 10px;color:#17365d">✍️ ADD / UPDATE FE MANUALLY</h2>
   <div class="entrygrid">
     <label>FE Name<input id="feName" placeholder="Enter FE name"></label>
     <label>Waybills Assigned<input id="feAssigned" type="number" min="0" step="1"></label>
     <label>Waybills Delivered<input id="feDelivered" type="number" min="0" step="1"></label>
   </div>
-  <div class="buttons" style="margin-top:12px">
+  <div class="buttons" style="margin-top:10px">
     <button onclick="saveFE()">SAVE / UPDATE FE</button>
     <button class="secondary" onclick="clearForm()">CLEAR</button>
   </div>
 </section>
 
 <div class="toolbar">
-  <input id="search" placeholder="Search FE name..." oninput="render()">
-  <select id="filter" onchange="render()">
+  <input id="search" placeholder="Search FE name..." oninput="safeRender()">
+  <select id="filter" onchange="safeRender()">
     <option value="all">All FE</option>
     <option value="red">Below 75% (Keep Pushing)</option>
     <option value="yellow">75% – 85% (Reach Our Targets)</option>
@@ -260,7 +263,7 @@ tr.perf-elite td{background:#dbeafe;color:#1e3a8a}
     <option value="elite">95%+ (Elite Performers)</option>
     <option value="target">Below 89% target</option>
   </select>
-  <select id="sort" onchange="render()">
+  <select id="sort" onchange="safeRender()">
     <option value="high">Highest % first</option>
     <option value="low">Lowest % first</option>
     <option value="name">FE Name A–Z</option>
@@ -280,14 +283,29 @@ let data = loadData();
 
 function loadData() {
   try {
-    return JSON.parse(localStorage.getItem('tiu_dc_fe_performance_v6')) || JSON.parse(JSON.stringify(original));
+    const saved = JSON.parse(localStorage.getItem('tiu_dc_fe_performance_v6'));
+    if (Array.isArray(saved) && saved.length) return saved;
+    return JSON.parse(JSON.stringify(original));
   } catch (e) {
     return JSON.parse(JSON.stringify(original));
   }
 }
 
 function persist() {
-  localStorage.setItem('tiu_dc_fe_performance_v6', JSON.stringify(data));
+  try {
+    localStorage.setItem('tiu_dc_fe_performance_v6', JSON.stringify(data));
+  } catch (e) {}
+}
+
+function resetSavedData() {
+  try { localStorage.removeItem('tiu_dc_fe_performance_v6'); } catch (e) {}
+  data = JSON.parse(JSON.stringify(original));
+  const status = document.getElementById('uploadStatus');
+  if (status) {
+    status.style.color = '#176b39';
+    status.textContent = 'Demo data restored.';
+  }
+  safeRender();
 }
 
 function rate(x) {
@@ -327,12 +345,14 @@ function updateSubtitleDate() {
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  document.getElementById('reportSubtitle').textContent = `FE-Wise Performance | Date: ${dateStr} (${timeStr}) | Daily Target: 89%`;
+  const el = document.getElementById('reportSubtitle');
+  if (el) el.textContent = `FE-Wise Performance | Date: ${dateStr} (${timeStr}) | Daily Target: 89%`;
 }
 
 function renderPieChart() {
   const totalAssigned = data.reduce((s, x) => s + x.assigned, 0);
-  document.getElementById('circleTotalBadge').textContent = `Total: ${totalAssigned} Shipments`;
+  const badge = document.getElementById('circleTotalBadge');
+  if (badge) badge.textContent = `Total: ${totalAssigned} Shipments`;
 
   const palette = [
     '#0077b6', '#e63946', '#2a9d8f', '#f4a261', '#4361ee',
@@ -380,13 +400,13 @@ function renderPieChart() {
       const y2 = cy + oy + radius * Math.sin(endAngle);
       const largeArc = sliceAngle > Math.PI ? 1 : 0;
 
-      slicesSVG += `<path d="M ${cx + ox} ${cy + oy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${color}" stroke="#ffffff" stroke-width="2" style="filter: drop-shadow(3px 5px 4px rgba(0,0,0,0.22));" />`;
+      slicesSVG += `<path d="M ${cx + ox} ${cy + oy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${color}" stroke="#ffffff" stroke-width="2" />`;
     }
 
     if (share >= 0.06) {
       const lx = cx + ox + (radius * 0.62) * Math.cos(midAngle);
       const ly = cy + oy + (radius * 0.62) * Math.sin(midAngle);
-      slicesSVG += `<text x="${lx}" y="${ly}" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle" style="text-shadow: 0 1px 3px rgba(0,0,0,0.6)">${pct}%</text>`;
+      slicesSVG += `<text x="${lx}" y="${ly}" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle">${pct}%</text>`;
     }
 
     legendHTML += `<div class="pie-legend-item"><div style="display:flex;align-items:center"><span class="pie-swatch" style="background:${color}"></span><span>${esc(fe.name)}</span></div><div style="text-align:right;color:#17365d">${fe.assigned} pcs <span style="background:#e2e8f0;padding:2px 7px;border-radius:12px;font-size:12px;margin-left:4px">${pct}%</span></div></div>`;
@@ -569,7 +589,7 @@ async function captureElementCanvas(elementId) {
     w.style.width = 'max-content';
   });
 
-  const fullWidth = Math.max(el.scrollWidth, 860);
+  const fullWidth = el.scrollWidth;
 
   try {
     return await html2canvas(el, {
@@ -598,7 +618,7 @@ async function saveSectionImage(elementId, filePrefix) {
         } else {
           const dataUrl = canvas.toDataURL('image/png');
           const win = window.open();
-          if (win) win.document.write(`<img src="${dataUrl}" style="width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి "Save to Photos" నొక్కండి.</p>`);
+          if (win) win.document.write(`<img src="${dataUrl}" style="max-width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి "Save to Photos" నొక్కండి.</p>`);
         }
       }, 'image/png');
       return;
@@ -622,7 +642,7 @@ async function shareSectionImage(elementId, filePrefix, shareTitle) {
       } else if (isIOS) {
         const dataUrl = canvas.toDataURL('image/png');
         const win = window.open();
-        if (win) win.document.write(`<img src="${dataUrl}" style="width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి Share / Save చేసుకోండి.</p>`);
+        if (win) win.document.write(`<img src="${dataUrl}" style="max-width:100%"/><p style="font-family:Arial;text-align:center">ఫోటోపై లాంగ్-ప్రెస్ చేసి Share / Save చేసుకోండి.</p>`);
       } else {
         const link = document.createElement('a');
         link.download = `${filePrefix}_${new Date().toISOString().slice(0,10)}.png`;
@@ -643,12 +663,10 @@ function openSingleView(elementId, titleText) {
   const content = document.getElementById('singleViewContent');
   document.getElementById('singleViewTitle').textContent = titleText;
   content.innerHTML = '';
-  content.style.overflowX = 'auto';
 
   const clone = src.cloneNode(true);
   clone.id = elementId + '_preview';
   clone.style.width = 'max-content';
-  clone.style.minWidth = '100%';
   clone.querySelectorAll('.tablewrap, .bar-wrap').forEach(w => {
     w.style.overflow = 'visible';
     w.style.width = 'max-content';
@@ -677,12 +695,16 @@ function render() {
   document.getElementById('hubRequired').textContent = required.toLocaleString();
   document.getElementById('hubMore').textContent = Math.max(0, required - delivered).toLocaleString();
 
+  const searchEl = document.getElementById('search');
+  const filterEl = document.getElementById('filter');
+  const sortEl = document.getElementById('sort');
+  const q = searchEl ? searchEl.value.toLowerCase() : '';
+  const f = filterEl ? filterEl.value : 'all';
+  const s = sortEl ? sortEl.value : 'high';
+
   let a = data
     .map((x, i) => ({ ...x, i, p: rate(x) }))
-    .filter(x => x.name.toLowerCase().includes(document.getElementById('search').value.toLowerCase()));
-
-  let f = document.getElementById('filter').value;
-  let s = document.getElementById('sort').value;
+    .filter(x => String(x.name || '').toLowerCase().includes(q));
 
   if (f === 'red') a = a.filter(x => x.p < 75);
   if (f === 'yellow') a = a.filter(x => x.p >= 75 && x.p < 85);
@@ -690,7 +712,7 @@ function render() {
   if (f === 'elite') a = a.filter(x => x.p >= 95);
   if (f === 'target') a = a.filter(x => x.p < 89);
 
-  a.sort((x, y) => s === 'name' ? x.name.localeCompare(y.name) : s === 'low' ? x.p - y.p : y.p - x.p);
+  a.sort((x, y) => s === 'name' ? String(x.name).localeCompare(String(y.name)) : s === 'low' ? x.p - y.p : y.p - x.p);
 
   document.getElementById('tableRows').innerHTML = a.map(x => `<tr class="perf-${cls(x.p)}"><td><div class="fe-cell">${badgeHTML(x.p)}<span>${esc(x.name)}</span></div></td><td class="num">${x.assigned}</td><td class="num">${x.delivered}</td><td class="num"><span class="status">${x.p.toFixed(2)}%</span></td><td class="num">${needed(x)}</td><td style="text-align:center"><span class="status">${comment(x.p)}</span></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">No FE records found</td></tr>';
 
@@ -699,14 +721,29 @@ function render() {
   generateTeluguNote();
 }
 
+function safeRender() {
+  try {
+    render();
+  } catch (err) {
+    console.error('Render error:', err);
+    const status = document.getElementById('uploadStatus');
+    if (status) {
+      status.style.color = '#b91c1c';
+      status.textContent = 'RENDER ERROR: ' + err.message;
+    }
+  }
+}
+
 function toNum(v) {
   const n = Number(String(v ?? '').replace(/[^0-9.-]/g, ''));
   return Number.isFinite(n) ? n : 0;
 }
 
 function parseRecords(rows) {
+  if (!Array.isArray(rows)) throw new Error('Invalid rows format.');
   const next = [];
   for (const r of rows) {
+    if (!r || typeof r !== 'object') continue;
     const keys = Object.keys(r);
     const nameKey = keys.find(k => /fe\s*name|name|rider|boy|executive/i.test(k)) || keys[0];
     const locKey = keys.find(k => /location|hub|dc|office/i.test(k));
@@ -718,11 +755,8 @@ function parseRecords(rows) {
     if (!name || /^total$/i.test(name)) continue;
     if (loc && !/(^|\/)TIU(\/|$)/i.test(loc)) continue;
 
-    const assigned = toNum(r[assKey]);
-    const delivered = toNum(r[delKey]);
-    if (assigned < 0 || delivered < 0 || delivered > assigned) {
-      throw new Error('Invalid assigned/delivered values for ' + name);
-    }
+    const assigned = Math.max(0, Math.round(toNum(r[assKey])));
+    const delivered = Math.max(0, Math.round(toNum(r[delKey])));
     next.push({ name, assigned, delivered });
   }
   if (!next.length) throw new Error('No valid FE records found in the file.');
@@ -732,7 +766,11 @@ function parseRecords(rows) {
 function importAnyFile(file) {
   if (!file) return;
   const status = document.getElementById('uploadStatus');
-  if (file.name.toLowerCase().endsWith('.json')) {
+  status.style.color = '#17365d';
+  status.textContent = 'Loading ' + file.name + '...';
+
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith('.json')) {
     const reader = new FileReader();
     reader.onload = e => {
       try {
@@ -741,9 +779,11 @@ function importAnyFile(file) {
         if (!rows) throw new Error('JSON format not recognised.');
         data = parseRecords(rows);
         persist();
-        render();
+        safeRender();
+        status.style.color = '#176b39';
         status.textContent = 'SUCCESS: ' + data.length + ' FE RECORDS IMPORTED FROM ' + file.name;
       } catch (err) {
+        status.style.color = '#b91c1c';
         status.textContent = 'IMPORT FAILED: ' + err.message;
       }
     };
@@ -752,9 +792,10 @@ function importAnyFile(file) {
     const reader = new FileReader();
     reader.onload = e => {
       try {
-        if (typeof XLSX === 'undefined') throw new Error('Excel library not loaded. Check internet connection or use JSON file.');
-        const book = XLSX.read(e.target.result, { type: 'array' });
-        const sheet = book.Sheets[book.SheetNames.includes('Query result') ? 'Query result' : book.SheetNames[0]];
+        if (typeof XLSX === 'undefined') throw new Error('XLSX library not loaded. Try .json or check internet.');
+        const book = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const sheetName = book.SheetNames.includes('Query result') ? 'Query result' : book.SheetNames[0];
+        const sheet = book.Sheets[sheetName];
         const jsonRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
         if (jsonRows.length && Object.keys(jsonRows[0]).some(k => /fe|name|assigned|delivered/i.test(k))) {
           data = parseRecords(jsonRows);
@@ -762,8 +803,10 @@ function importAnyFile(file) {
           const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
           const next = [];
           for (let i = 1; i < matrix.length; i++) {
-            const row = matrix[i], name = String(row[0] ?? '').trim();
-            const assigned = toNum(row[3]), delivered = toNum(row[5]);
+            const row = matrix[i] || [];
+            const name = String(row[0] ?? '').trim();
+            const assigned = Math.max(0, Math.round(toNum(row[3])));
+            const delivered = Math.max(0, Math.round(toNum(row[5])));
             if (!name || /^total$/i.test(name)) continue;
             next.push({ name, assigned, delivered });
           }
@@ -771,9 +814,11 @@ function importAnyFile(file) {
           data = next;
         }
         persist();
-        render();
+        safeRender();
+        status.style.color = '#176b39';
         status.textContent = 'SUCCESS: ' + data.length + ' FE RECORDS IMPORTED FROM ' + file.name;
       } catch (err) {
+        status.style.color = '#b91c1c';
         status.textContent = 'UPLOAD FAILED: ' + err.message;
       }
     };
@@ -814,9 +859,11 @@ async function chooseValmoFolder() {
     if (!window.showDirectoryPicker) throw new Error('Folder selection is supported in Chrome/Edge.');
     valmoDirHandle = await window.showDirectoryPicker({ id: 'valmo-reports', mode: 'read' });
     await storeFolderHandle(valmoDirHandle);
+    status.style.color = '#17365d';
     status.textContent = 'Folder selected. Loading latest JSON report...';
     await loadLatestValmoJSON();
   } catch (e) {
+    status.style.color = '#b91c1c';
     status.textContent = e.name === 'AbortError' ? 'Folder selection cancelled.' : 'FOLDER ERROR: ' + e.message;
   }
 }
@@ -842,9 +889,11 @@ async function loadLatestValmoJSON() {
     const rows = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : null);
     data = parseRecords(rows);
     persist();
-    render();
+    safeRender();
+    status.style.color = '#176b39';
     status.textContent = 'SUCCESS: ' + data.length + ' TIU FE RECORDS IMPORTED FROM ' + latest.name;
   } catch (e) {
+    status.style.color = '#b91c1c';
     status.textContent = 'IMPORT FAILED: ' + e.message;
   }
 }
@@ -853,8 +902,8 @@ function saveFE() {
   const name = document.getElementById('feName').value.trim();
   const assigned = Number(document.getElementById('feAssigned').value);
   const delivered = Number(document.getElementById('feDelivered').value);
-  if (!name || !Number.isInteger(assigned) || !Number.isInteger(delivered) || assigned < 0 || delivered < 0 || delivered > assigned) {
-    alert('Enter FE name and valid whole numbers. Delivered cannot exceed assigned.');
+  if (!name || !Number.isInteger(assigned) || !Number.isInteger(delivered) || assigned < 0 || delivered < 0) {
+    alert('Enter FE name and valid whole numbers.');
     return;
   }
   const idx = data.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
@@ -862,7 +911,7 @@ function saveFE() {
   else data.push({ name, assigned, delivered });
   persist();
   clearForm();
-  render();
+  safeRender();
 }
 
 function clearForm() {
@@ -894,7 +943,7 @@ async function exportCSV() {
   URL.revokeObjectURL(a.href);
 }
 
-render();
+safeRender();
 </script>
 </body>
 </html>
